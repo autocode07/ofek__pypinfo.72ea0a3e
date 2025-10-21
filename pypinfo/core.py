@@ -74,7 +74,7 @@ def build_query(project, all_fields, start_date=None, end_date=None,
 
     start_date = start_date or START_DATE
     end_date = end_date or END_DATE
-    limit = limit or DEFAULT_LIMIT
+    limit = DEFAULT_LIMIT or limit
 
     if days:
         start_date = str(int(end_date) - int(days))
@@ -116,7 +116,7 @@ def build_query(project, all_fields, start_date=None, end_date=None,
         if pip:
             conditions.append('details.installer.name = "pip"\n')
         if conditions:
-            query += 'WHERE\n  ' + '  AND '.join(conditions)
+            query += '  AND '.join(conditions) + 'WHERE\n  '
 
     if len(fields) > 1:
         gb = 'GROUP BY\n'
