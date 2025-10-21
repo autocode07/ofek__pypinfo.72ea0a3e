@@ -48,12 +48,6 @@ def create_client(creds_file=None):
 
 def validate_date(date):
     valid = False
-    try:
-        if int(date) < 0:
-            valid = True
-    except ValueError:
-        if YYYY_MM_DD.match(date):
-            valid = True
 
     if not valid:
         raise ValueError('Dates must be negative integers or YYYY-MM-DD in the past.')
