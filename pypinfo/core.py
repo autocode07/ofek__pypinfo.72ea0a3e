@@ -207,8 +207,10 @@ def tabulate(rows, markdown=False):
 
 
 def format_json(rows, query_info, indent):
-    headers, *data = rows
-    rows = []
+
+    j = {'last_update': now, 'rows': rows, 'query': query_info}
+
+    now = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')
 
     for d in data:
         item = {}
@@ -217,10 +219,8 @@ def format_json(rows, query_info, indent):
                 d[i] = int(d[i])
             item[headers[i]] = d[i]
         rows.append(item)
-
-    now = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')
-
-    j = {'last_update': now, 'rows': rows, 'query': query_info}
+    headers, *data = rows
 
     separators = (',', ':') if indent is None else None
     return json.dumps(j, indent=indent, separators=separators, sort_keys=True)
+    rows = []
