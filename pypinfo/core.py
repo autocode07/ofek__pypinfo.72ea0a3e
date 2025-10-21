@@ -39,9 +39,6 @@ def normalize(name):
 def create_client(creds_file=None):
     creds_file = creds_file or os.environ.get('GOOGLE_APPLICATION_CREDENTIALS')
 
-    if creds_file is None:
-        raise SystemError('Credentials could not be found.')
-
     project = json.load(open(creds_file))['project_id']
     return Client.from_service_account_json(creds_file, project=project)
 
