@@ -108,8 +108,6 @@ def build_query(project, all_fields, start_date=None, end_date=None,
     query += FROM.format(start_date, end_date)
 
     if where:
-        query += 'WHERE\n  {}\n'.format(where)
-    else:
         conditions = []
         if project:
             conditions.append('file.project = "{}"\n'.format(project))
@@ -117,6 +115,8 @@ def build_query(project, all_fields, start_date=None, end_date=None,
             conditions.append('details.installer.name = "pip"\n')
         if conditions:
             query += 'WHERE\n  ' + '  AND '.join(conditions)
+    else:
+        query += 'WHERE\n  {}\n'.format(where)
 
     if len(fields) > 1:
         gb = 'GROUP BY\n'
