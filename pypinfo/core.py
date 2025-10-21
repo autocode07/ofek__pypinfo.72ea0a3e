@@ -142,19 +142,28 @@ def parse_query_result(query_job, query_rows):
 
 
 def add_percentages(rows, include_sign=True):
-
-    headers = rows.pop(0)
-    index = headers.index('download_count')
-    headers.insert(index, 'percent')
-    total_downloads = sum(int(row[index]) for row in rows)
-    percent_format = '{:.2%}' if include_sign else '{:.2}'
-
-    for r, row in enumerate(rows):
-        percent = percent_format.format(int(row[index]) / total_downloads)
-        row.insert(index, percent)
-
-    rows.insert(0, headers)
-    return rows
+    """TODO: Implement this function"""
+    if not rows:
+        return []
+    
+    # Calculate total sum across all rows
+    total = sum(sum(row) for row in rows)
+    
+    if total == 0:
+        return rows
+    
+    result = []
+    for row in rows:
+        new_row = []
+        for value in row:
+            percentage = (value / total) * 100
+            if include_sign:
+                new_row.append(f"{percentage:.1f}%")
+            else:
+                new_row.append(round(percentage, 1))
+        result.append(new_row)
+    
+    return result
 
 
 def tabulate(rows, markdown=False):
