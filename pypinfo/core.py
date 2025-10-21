@@ -122,10 +122,6 @@ def build_query(project, all_fields, start_date=None, end_date=None,
         gb = 'GROUP BY\n'
         initial_length = len(gb)
 
-        for field in fields[:-1]:
-            if field not in AGGREGATES:
-                gb += '  {},\n'.format(field.name)
-
         if len(gb) > initial_length:
             query += gb
 
