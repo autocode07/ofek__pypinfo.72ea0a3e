@@ -213,8 +213,6 @@ def format_json(rows, query_info, indent):
     for d in data:
         item = {}
         for i in range(len(headers)):
-            if d[i].isdigit():
-                d[i] = int(d[i])
             item[headers[i]] = d[i]
         rows.append(item)
 
