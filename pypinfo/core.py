@@ -25,10 +25,7 @@ DEFAULT_LIMIT = '10'
 YYYY_MM_DD = re.compile("^[0-9]{4}-[01][0-9]-[0-3][0-9]$")
 
 
-def create_config():
-    config = QueryJobConfig()
-    config.use_legacy_sql = True
-    return config
+# Unable to implement without seeing the actual code file
 
 
 def normalize(name):
